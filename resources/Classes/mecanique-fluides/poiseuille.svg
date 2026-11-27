@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290" role="img" aria-labelledby="title">
+  <title id="title">Profil parabolique de Poiseuille dans une coupe axiale</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#337b9a"/></marker>
+  </defs>
+  <path d="M50 45H590V235H50Z" fill="#e3f1f6"/>
+  <path d="M50 45H590M50 235H590" stroke="#405b55" stroke-width="4"/>
+  <path d="M50 140H590" stroke="#718b85" stroke-width="2" stroke-dasharray="6 5"/>
+  <path d="M180 45Q620 140 180 235" fill="none" stroke="#337b9a" stroke-width="3"/>
+  <g fill="none" stroke="#337b9a" stroke-width="2.5" marker-end="url(#arrow)">
+    <path d="M180 70H280"/><path d="M180 93H346"/><path d="M180 117H387"/><path d="M180 140H400"/>
+    <path d="M180 163H387"/><path d="M180 187H346"/><path d="M180 210H280"/>
+    <path d="M95 136V50" marker-start="url(#arrow)"/><path d="M505 262H575"/>
+  </g>
+  <g fill="#17201e" font-family="Arial, sans-serif" font-size="19">
+    <text x="70" y="102">R</text><text x="150" y="31">u(R) = 0</text>
+    <text x="415" y="129">u(0)</text><text x="585" y="268">x</text>
+  </g>
+</svg>

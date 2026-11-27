@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Mécanique des fluides — Chapitre 3 : viscosité, Navier–Stokes, nombre de Reynolds, écoulements de Couette et de Poiseuille, pertes de charge et exercices corrigés.">
+    <meta name="theme-color" content="#f5f5f0">
+    <title>Mécanique des fluides — Les fluides réels — Anderson Kohara</title>
+    <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch { document.documentElement.dataset.theme = 'light'; }</script>
+    <link rel="stylesheet" href="styles.css?v=20261003-fluides2">
+    <script src="i18n.js" defer></script><script src="script.js" defer></script>
+    <script>window.MathJax = { loader: { load: ['[tex]/cancel'] }, tex: { packages: { '[+]': ['cancel'] }, macros: { oiint: '\\mathop{∯}\\nolimits' } }, svg: { fontCache: 'global' } };</script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-svg.js"></script>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header page-width">
+        <a class="brand" href="index.html" aria-label="Anderson Kohara, home"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>Anderson Kohara</span></a>
+        <div class="header-actions"><span class="header-location"> Lyon</span><label class="sr-only" for="language-select">Language</label><select class="language-select" id="language-select"><option value="en">EN</option><option value="pt-BR">PT-BR</option><option value="fr">FR</option></select><button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg><span class="theme-label">Dark mode</span></button></div>
+      </header>
+      <main class="course-main page-width" id="top" lang="fr" data-no-translate>
+        <a class="back-link" href="teaching.html"><span aria-hidden="true">←</span> Retour aux supports de cours</a>
+        <section class="course-hero" aria-labelledby="course-title"><div><p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> Support de cours · En français</p><h1 id="course-title">Mécanique<br><span>des fluides</span><span class="title-dot">.</span></h1><p class="course-byline">Anderson Kohara <span aria-hidden="true">·</span> Chapitre 3 — Les fluides réels</p></div><div class="course-hero-mark" aria-hidden="true"><span>ρ</span><span>p</span><span>∇</span></div></section>
+        <section class="course-intro" aria-label="Introduction au chapitre"><p>Étudier les effets de la viscosité sur les écoulements et relier le débit à la perte de charge dans une conduite.</p><p class="course-session-meta"><span><strong>Prérequis :</strong> chapitre 2, dérivées partielles et calcul vectoriel</span><span><strong>Contenu :</strong> 3 schémas et 4 exercices corrigés</span></p></section><nav class="cv-nav course-chapter-nav" aria-label="Chapitres de mécanique des fluides"><a href="mecanique-fluides-hydrostatique.html">Chapitre 1 · Hydrostatique</a><a href="mecanique-fluides-parfaits.html">Chapitre 2 · Fluides parfaits</a><a href="mecanique-fluides-reels.html" aria-current="page">Chapitre 3 · Fluides réels</a></nav>
+        <div class="course-layout">
+          <aside class="course-sidebar"><nav class="course-toc" aria-label="Sommaire du chapitre"><p>Dans ce chapitre</p><a href="#les-fluides-reels"><span>01</span>Les fluides réels</a><a href="#viscosite-et-adherence-a-la-paroi"><span>02</span>Viscosité et adhérence à la paroi</a><a href="#equation-de-navier-stokes"><span>03</span>Équation de Navier–Stokes</a><a href="#nombre-de-reynolds"><span>04</span>Nombre de Reynolds</a><a href="#ecoulement-de-poiseuille-dans-une-conduite-circulaire"><span>05</span>Écoulement de Poiseuille dans une conduite circulaire</a><a href="#exercices"><span>06</span>Exercices</a><a href="#corriges"><span>07</span>Corrigés</a><a class="course-toc-top" href="#top">Retour en haut ↑</a></nav></aside>
+          <article class="course-content">
+<h2 class="course-chapter" id="les-fluides-reels">Les fluides réels</h2>
+<p>Dans le chapitre sur les fluides parfaits, l'équation d'Euler relie l'accélération du fluide aux forces de pression et aux forces volumiques. Pour décrire l'écoulement dans une conduite réelle, il faut également tenir compte des efforts visqueux. Ces efforts expliquent la variation de la vitesse entre l'axe et la paroi, ainsi que la diminution de la pression le long d'une conduite horizontale de section constante.</p>
+<p>Dans ce chapitre, on considère un fluide newtonien incompressible, de masse volumique \(\rho\) et de viscosité dynamique \(\mu\) constantes.</p>
+<h2 class="course-chapter" id="viscosite-et-adherence-a-la-paroi">Viscosité et adhérence à la paroi</h2>
+<p>Considérons deux plaques parallèles, séparées par une épaisseur de fluide \(e\). La plaque inférieure est fixe et la plaque supérieure se déplace à la vitesse \(U\vec e_x\). En régime permanent, loin des bords et en l'absence de gradient de pression suivant \(x\), le profil est linéaire. Si \(y\) est mesuré depuis la plaque fixe, alors</p>
+<div class="course-equation" id="equation-1">\[
+\vec v(y)=u(y)\vec e_x,\qquad u(y)=U\frac{y}{e}.
+\]<span class="course-equation-index">(1)</span></div>
+<p>Les valeurs \(u(0)=0\) et \(u(e)=U\) traduisent la condition d'<strong>adhérence</strong> : la vitesse tangentielle du fluide à la paroi est égale à celle de la paroi. L'imperméabilité impose aussi l'égalité des composantes normales de ces vitesses.</p>
+<p>Dans un cisaillement simple, la contrainte tangentielle exercée sur une face de normale \(+\vec e_y\) s'écrit</p>
+<div class="course-equation" id="equation-2">\[
+\tau_{xy}=\mu\frac{\partial u}{\partial y}.
+\]<span class="course-equation-index">(2)</span></div>
+<p>Sa norme dans l'exemple des plaques vaut \(\mu U/e\). La viscosité dynamique \(\mu\) s'exprime en \(\mathrm{Pa\,s}\). La viscosité cinématique \(\nu=\mu/\rho\) s'exprime en \(\mathrm{m^2\,s^{-1}}\). Elle caractérise la diffusion de la quantité de mouvement dans le fluide.</p>
+<figure class="course-figure" id="figure-1"><img src="resources/Classes/mecanique-fluides/couette.svg" alt="Entre les deux plaques, la vitesse croît linéairement de zéro à U." width="640" height="250" loading="lazy"><figcaption><span class="course-figure-index">Figure 1.</span> Écoulement de Couette. La longueur des flèches représente la vitesse locale.</figcaption></figure>
+<h2 class="course-chapter" id="equation-de-navier-stokes">Équation de Navier–Stokes</h2>
+<p>En régime général, l'accélération d'une particule fluide est donnée par la dérivée particulaire de la vitesse. Pour le fluide considéré, le bilan de quantité de mouvement et la conservation de la masse donnent</p>
+<div class="course-equation" id="equation-3">\[
+\boxed{
+\rho\left[
+\frac{\partial\vec v}{\partial t}
++(\vec v\cdot\vec\nabla)\vec v
+\right]
+=-\vec\nabla p+\rho\vec g+\mu\Delta\vec v
+}
+\qquad\text{et}\qquad
+\boxed{\vec\nabla\cdot\vec v=0}.
+\]<span class="course-equation-index">(3)</span></div>
+<p>Le terme \(\partial\vec v/\partial t\) traduit la variation de la vitesse au cours du temps en un point fixe. Le terme \((\vec v\cdot\vec\nabla)\vec v\) traduit la variation de vitesse ressentie par une particule qui parcourt des régions où le champ de vitesse varie. Dans un rétrécissement, cette accélération convective peut subsister en régime permanent.</p>
+<p>À droite, \(-\vec\nabla p\) est la force de pression par unité de volume, \(\rho\vec g\) celle de pesanteur et \(\mu\Delta\vec v\) celle due à la viscosité sous les hypothèses du chapitre. En coordonnées cartésiennes, le laplacien vectoriel s'obtient en appliquant le laplacien scalaire à chaque composante. Par exemple, pour \(\vec v=u(y)\vec e_x\),</p>
+<div class="course-equation" id="equation-4">\[
+\Delta\vec v=\frac{\partial^2 u}{\partial y^2}\vec e_x.
+\]<span class="course-equation-index">(4)</span></div>
+<p>Le gradient \(\partial u/\partial y\) détermine la contrainte de cisaillement. Sa variation spatiale détermine la force visqueuse résultante par unité de volume. Entre les deux plaques de l'exemple, la contrainte est uniforme et cette résultante est nulle, tandis que la plaque mobile doit fournir un effort pour entretenir l'écoulement.</p>
+<p>Lorsque les effets visqueux sont négligeables dans le bilan local, on retrouve l'équation d'Euler. Ce passage au modèle parfait peut être pertinent loin des parois, où les gradients de vitesse sont parfois plus faibles.</p>
+<h2 class="course-chapter" id="nombre-de-reynolds">Nombre de Reynolds</h2>
+<p>Choisissons une vitesse caractéristique \(U\) et une longueur caractéristique \(\ell\). Les ordres de grandeur des termes d'inertie convective et de viscosité sont respectivement \(\rho U^2/\ell\) et \(\mu U/\ell^2\). Leur rapport définit le nombre de Reynolds,</p>
+<div class="course-equation" id="equation-5">\[
+\boxed{\mathrm{Re}=\frac{\rho U\ell}{\mu}=\frac{U\ell}{\nu}}.
+\]<span class="course-equation-index">(5)</span></div>
+<p>Dans une conduite circulaire, on prend pour \(U\) la vitesse débitante \(\bar v=Q/(\pi R^2)\) et pour \(\ell\) le diamètre intérieur \(D=2R\). Ainsi, \(\mathrm{Re}=\rho\bar v D/\mu\).</p>
+<p>À faible nombre de Reynolds, les effets visqueux dominent l'inertie convective aux échelles retenues. Dans une conduite, on parle d'écoulement <strong>laminaire</strong> lorsque le fluide s'écoule de façon ordonnée. Un écoulement <strong>turbulent</strong> présente des fluctuations de vitesse sur différentes échelles. La transition dépend de la géométrie et des perturbations imposées à l'écoulement. Le nombre de Reynolds donne un critère de comparaison à condition de préciser la vitesse et la longueur utilisées.</p>
+<h2 class="course-chapter" id="ecoulement-de-poiseuille-dans-une-conduite-circulaire">Écoulement de Poiseuille dans une conduite circulaire</h2>
+<p>On étudie une conduite horizontale rectiligne de rayon intérieur \(R\). Les pressions \(p_1\) et \(p_2\) sont mesurées à la même altitude dans deux sections distantes de \(L\), avec \(p_1&gt;p_2\). L'axe \(x\) est orienté de la section 1 vers la section 2. L'écoulement est stationnaire, laminaire, axisymétrique et pleinement développé entre les deux sections. Le champ de vitesse est alors</p>
+<div class="course-equation" id="equation-6">\[
+\vec v=u(r)\vec e_x,\qquad 0\leq r\leq R,
+\qquad
+\Delta p=p_1-p_2&gt;0.
+\]<span class="course-equation-index">(6)</span></div>
+<h3 id="reduction-de-l-equation-de-navier-stokes">Réduction de l'équation de Navier–Stokes</h3>
+<p>Le champ vérifie la continuité puisque \(\vec\nabla\cdot\vec v =\partial u/\partial x=0\). Par ailleurs, \((\vec v\cdot\vec\nabla)\vec v=u(r)\,\partial\vec v/\partial x=\vec 0\). Les couches de fluide ont des vitesses différentes, mais chaque particule reste au même rayon dans ce modèle. La pesanteur n'a pas de composante suivant l'axe horizontal. La projection axiale de Navier–Stokes devient</p>
+<div class="course-equation" id="equation-7">\[
+0=-\frac{\partial p}{\partial x}
++\frac{\mu}{r}\frac{\partial}{\partial r}
+\left(r\frac{\partial u}{\partial r}\right).
+\]<span class="course-equation-index">(7)</span></div>
+<p>Le laplacien provient des dérivées spatiales du champ de vitesse. Après la réduction à un profil \(u=u(r)\), \(\partial u/\partial r\) coïncide avec \(\mathrm du/\mathrm dr\). On utilise cette dernière notation pour intégrer l'équation résolue en \(r\).</p>
+<p>Le gradient axial est constant dans la région pleinement développée. En effet, les projections transverses du bilan donnent un gradient de pression purement hydrostatique dans le plan de section. En mesurant \(z\) vers le haut depuis l'axe, on a \(p(x,z)=p_{\mathrm{axe}}(x)-\rho gz\). Le gradient axial dépend donc de \(x\) seulement, tandis que le terme visqueux dépend de \(r\) seulement. L'égalité impose que chacun soit constant, et \(\partial p/\partial x=-\Delta p/L\).</p>
+<h3 id="profil-de-vitesse">Profil de vitesse</h3>
+<p>Une première intégration donne</p>
+<div class="course-equation" id="equation-8">\[
+r\frac{\mathrm du}{\mathrm dr}
+=-\frac{\Delta p}{2\mu L}r^2+C.
+\]<span class="course-equation-index">(8)</span></div>
+<p>La régularité de la vitesse sur l'axe impose \(C=0\). En intégrant de nouveau et en utilisant l'adhérence sur la paroi fixe, \(u(R)=0\), on obtient le profil parabolique</p>
+<div class="course-equation" id="equation-9">\[
+\boxed{u(r)=\frac{\Delta p}{4\mu L}(R^2-r^2)}.
+\]<span class="course-equation-index">(9)</span></div>
+<p>La vitesse maximale se situe sur l'axe. Le cisaillement axial sur une face radiale de normale \(+\vec e_r\) vaut \(\tau_{xr}=\mu\,\mathrm du/\mathrm dr=-\Delta p\,r/(2L)\). Il est nul sur l'axe et maximal en valeur absolue à la paroi.</p>
+<figure class="course-figure" id="figure-2"><img src="resources/Classes/mecanique-fluides/poiseuille.svg" alt="Dans la conduite, la vitesse est maximale sur l’axe et nulle aux parois." width="640" height="290" loading="lazy"><figcaption><span class="course-figure-index">Figure 2.</span> Profil parabolique de Poiseuille dans une coupe axiale de la conduite.</figcaption></figure>
+<h3 id="debit-et-perte-de-charge">Débit et perte de charge</h3>
+<p>En décomposant la section en couronnes de surface \(\mathrm dS=2\pi r\,\mathrm dr\), on obtient</p>
+<div class="course-equation" id="equation-10">\[
+Q=2\pi\int_0^R u(r)\,r\,\mathrm dr
+=\boxed{\frac{\pi R^4}{8\mu L}\Delta p},
+\qquad
+\bar v=\frac{Q}{\pi R^2}=\frac{u(0)}{2}.
+\]<span class="course-equation-index">(10)</span></div>
+<p>La loi de Hagen–Poiseuille donne une dépendance en \(R^4\) à différence de pression fixée. Doubler le rayon multiplie donc le débit par \(16\) si l'écoulement reste dans le domaine de validité du modèle. À débit imposé, la chute de pression est proportionnelle à \(Q\), avec une résistance hydraulique \(8\mu L/(\pi R^4)\).</p>
+<p>Dans cette conduite de section constante, le débit et le profil de vitesse se conservent entre les deux sections. La perte de charge exprimée en mètres de fluide vaut \(h_f=\Delta p/(\rho g)\). La puissance fournie par la différence de pression est \(\Delta p\,Q\). Elle est dissipée par viscosité sur la portion considérée.</p>
+<h3 id="charge-hydraulique-et-analogie-electrique">Charge hydraulique et analogie électrique</h3>
+<p>Pour un fluide incompressible, la charge mécanique d'une section, exprimée en mètres de fluide, s'écrit</p>
+<div class="course-equation" id="equation-11">\[
+\mathcal H=\frac{p}{\rho g}+z+\alpha\frac{\bar v^2}{2g}.
+\]<span class="course-equation-index">(11)</span></div>
+<p>Le coefficient \(\alpha\) tient compte de la distribution des vitesses dans la section. Entre les deux sections de la conduite horizontale étudiée ici, les profils sont identiques. Les termes cinétique et d'altitude se compensent dans la différence des charges. Ainsi, \(\mathcal H_1-\mathcal H_2=h_f=\Delta p/(\rho g)\). Cette perte de charge est <strong>régulière</strong>, car elle se répartit le long de la conduite. Les coudes, vannes et changements de section peuvent ajouter des pertes <strong>singulières</strong>.</p>
+<p>En régime de Poiseuille, on peut écrire</p>
+<div class="course-equation" id="equation-12">\[
+\boxed{\Delta p=\mathcal R_h Q},
+\qquad
+\mathcal R_h=\frac{8\mu L}{\pi R^4},
+\qquad
+[\mathcal R_h]=\mathrm{Pa\,s\,m^{-3}}.
+\]<span class="course-equation-index">(12)</span></div>
+<p>Cette relation est l'analogue de la loi d'Ohm \(U=RI\). La différence de pression correspond à la tension, le débit volumique au courant et la résistance hydraulique à la résistance électrique. La puissance dissipée \(\Delta p\,Q\) correspond à la puissance électrique \(UI\).</p>
+<figure class="course-figure" id="figure-3"><img src="resources/Classes/mecanique-fluides/resistance-hydraulique.svg" alt="Le débit Q traverse la résistance hydraulique, de la pression p₁ à la pression p₂." width="640" height="190" loading="lazy"><figcaption><span class="course-figure-index">Figure 3.</span> Représentation d'une conduite de Poiseuille par une résistance hydraulique.</figcaption></figure>
+<p>Pour des tronçons en <strong>série</strong>, le même débit traverse chaque tronçon et les chutes de pression s'ajoutent. On obtient \(\mathcal R_{\mathrm{eq}}=\mathcal R_1+\mathcal R_2\). Pour deux branches horizontales en <strong>parallèle</strong> entre les mêmes nœuds, la différence de pression est commune et les débits s'ajoutent. On obtient \(1/\mathcal R_{\mathrm{eq}}=1/\mathcal R_1+1/\mathcal R_2\). Ces règles supposent des tronçons en régime de Poiseuille et des pertes aux jonctions négligeables.</p>
+<h2 class="course-chapter" id="exercices">Exercices</h2>
+<details class="course-disclosure" id="exercices-1-cisaillement-entre-deux-plaques"><summary>1. Cisaillement entre deux plaques</summary><div>
+<p>Une couche d'huile de viscosité \(\mu=0{,}12\,\mathrm{Pa\,s}\) et d'épaisseur \(e=2{,}0\,\mathrm{mm}\) sépare deux plaques horizontales. La plaque inférieure est fixe. La plaque supérieure se déplace à \(U=0{,}30\,\mathrm{m\,s^{-1}}\). L'écoulement est permanent, unidirectionnel et invariant suivant \(x\), sans gradient de pression horizontal.</p>
+<ol><li><p>Projeter Navier–Stokes sur \(x\) et établir le profil \(u(y)\).</p></li><li><p>Calculer la contrainte de cisaillement et la force à exercer sur une plaque mobile de surface mouillée \(A=0{,}050\,\mathrm{m^2}\), en négligeant les effets de bord.</p></li><li><p>Expliquer comment une contrainte non nulle peut coexister avec un laplacien de vitesse nul.</p></li></ol>
+</div></details>
+<details class="course-disclosure" id="exercices-2-dimensionner-un-capillaire"><summary>2. Dimensionner un capillaire</summary><div>
+<p>Un capillaire horizontal de rayon \(R=0{,}50\,\mathrm{mm}\) et de longueur \(L=0{,}40\,\mathrm m\) transporte de l'eau, avec \(\rho=1000\,\mathrm{kg\,m^{-3}}\) et \(\mu=1{,}0\times10^{-3}\,\mathrm{Pa\,s}\). La différence de pression est \(\Delta p=320\,\mathrm{Pa}\). On néglige les effets d'entrée et on suppose le profil pleinement développé.</p>
+<ol><li><p>Calculer \(Q\), \(\bar v\) et la vitesse sur l'axe.</p></li><li><p>Calculer \(\mathrm{Re}\) à partir du diamètre. L'ordre de grandeur est-il cohérent avec un écoulement laminaire en conduite ?</p></li><li><p>Pour doubler le débit à pression, longueur et viscosité fixées, quel rayon faut-il choisir ? Comment évolue le nombre de Reynolds ?</p></li></ol>
+</div></details>
+<details class="course-disclosure" id="exercices-3-poiseuille-entre-deux-plaques-fixes"><summary>3. Poiseuille entre deux plaques fixes</summary><div>
+<p>Deux plaques fixes sont situées en \(y=-a\) et \(y=+a\). Un fluide s'écoule entre elles sous l'effet d'un gradient de pression \(\partial p/\partial x=-G\), avec \(G&gt;0\). L'écoulement est permanent et pleinement développé, de vitesse \(\vec v=u(y)\vec e_x\).</p>
+<ol><li><p>Établir l'équation différentielle pour \(u(y)\). La résoudre en imposant l'adhérence aux deux plaques.</p></li><li><p>Calculer le débit par unité de largeur \(q=\int_{-a}^{a}u(y)\,\mathrm dy\).</p></li><li><p>Déterminer le rapport entre la vitesse maximale et la vitesse moyenne \(q/(2a)\). Comparer avec la conduite circulaire.</p></li></ol>
+</div></details>
+<details class="course-disclosure" id="exercices-4-capillaires-en-parallele"><summary>4. Capillaires en parallèle</summary><div>
+<p>Deux capillaires horizontaux de même longueur \(L\) et de rayons \(R\) et \(R/2\) relient les mêmes réservoirs. Leurs écoulements sont décrits par la loi de Poiseuille et les pertes aux raccords sont négligées.</p>
+<ol><li><p>Exprimer le rapport des résistances et celui des débits.</p></li><li><p>Calculer la résistance équivalente en fonction de celle du capillaire de rayon \(R\). Quelle fraction du débit total traverse le capillaire le plus fin ?</p></li></ol>
+</div></details>
+<h2 class="course-chapter" id="corriges">Corrigés</h2>
+<details class="course-disclosure" id="corriges-1-cisaillement-entre-deux-plaques"><summary>1. Cisaillement entre deux plaques</summary><div>
+<p>La projection axiale donne \(\mu\,\partial^2u/\partial y^2=0\). Avec \(u(0)=0\) et \(u(e)=U\), on obtient \(u(y)=Uy/e\). La contrainte vaut \(\tau_{xy}=\mu U/e =18\,\mathrm{Pa}\). L'effort extérieur parallèle au mouvement de la plaque doit compenser le frottement du fluide. Sa norme vaut \(\tau_{xy} A=0{,}90\,\mathrm N\). Comme la contrainte est constante, les efforts exercés sur les deux faces d'une tranche de fluide se compensent, d'où \(\partial^2u/\partial y^2=0\).</p>
+</div></details>
+<details class="course-disclosure" id="corriges-2-dimensionner-un-capillaire"><summary>2. Dimensionner un capillaire</summary><div>
+<p>La loi de Poiseuille donne \(Q=1{,}96\times10^{-8}\,\mathrm{m^3\,s^{-1}}\). La vitesse débitante vaut \(2{,}50\times10^{-2}\,\mathrm{m\,s^{-1}}\), et la vitesse sur l'axe vaut \(5{,}00\times10^{-2}\,\mathrm{m\,s^{-1}}\). Avec \(D=1{,}0\,\mathrm{mm}\), on trouve \(\mathrm{Re}=25\), ce qui est cohérent avec le régime laminaire de la conduite. Pour obtenir \(2Q\), il faut \(R'=2^{1/4}R\simeq 0{,}59\,\mathrm{mm}\). À différence de pression fixée, \(\bar v\propto R^2\) et \(\mathrm{Re}\propto R^3\). Le nouveau nombre de Reynolds vaut \(2^{3/4}\mathrm{Re}\simeq 42\).</p>
+</div></details>
+<details class="course-disclosure" id="corriges-3-poiseuille-entre-deux-plaques-fixes"><summary>3. Poiseuille entre deux plaques fixes</summary><div>
+<p>L'équation axiale donne \(0=G+\mu\,\partial^2u/\partial y^2\). En intégrant et en imposant \(u(-a)=u(a)=0\), on obtient</p>
+<div class="course-equation" id="equation-13">\[
+u(y)=\frac{G}{2\mu}(a^2-y^2),\qquad
+q=\frac{2Ga^3}{3\mu}.
+\]<span class="course-equation-index">(13)</span></div>
+<p>La vitesse moyenne vaut \(Ga^2/(3\mu)\) et la vitesse maximale vaut \(Ga^2/(2\mu)\). Leur rapport est \(3/2\), contre \(2\) dans une conduite circulaire. Dans la conduite, les couronnes près de la paroi, où la vitesse est faible, pèsent davantage dans la moyenne.</p>
+</div></details>
+<details class="course-disclosure" id="corriges-4-capillaires-en-parallele"><summary>4. Capillaires en parallèle</summary><div>
+<p>Si \(\mathcal R\) est la résistance du capillaire de rayon \(R\), celle du capillaire de rayon \(R/2\) vaut \(16\mathcal R\). Les deux capillaires ont la même chute de pression, donc \(Q_{R/2}=Q_R/16\). Les conductances s'ajoutent et donnent \(\mathcal R_{\mathrm{eq}}=16\mathcal R/17\). Enfin, \(Q_{R/2}/(Q_R+Q_{R/2})=1/17\), soit environ \(5{,}9\,\%\).</p>
+</div></details>
+<p class="course-end"><a class="course-page-link" href="mecanique-fluides-parfaits.html">← Chapitre 2 · Fluides parfaits</a> <a class="course-page-link" href="teaching.html">Tous les cours</a></p>
+</article>
+        </div>
+      </main>
+      <footer class="site-footer page-width"><span>© <span id="year">2026</span> Anderson Kohara</span><span>Physics · Research · Teaching</span></footer>
+    </div>
+  </body>
+</html>

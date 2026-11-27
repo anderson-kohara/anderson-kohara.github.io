@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" role="img" aria-labelledby="title">
+  <title id="title">Écoulement de Couette entre une plaque fixe et une plaque mobile</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#337b9a"/></marker>
+  </defs>
+  <path d="M105 50H520V200H105Z" fill="#e3f1f6"/>
+  <path d="M105 50H520M105 200H520" stroke="#405b55" stroke-width="4"/>
+  <path d="M215 200L430 50" stroke="#337b9a" stroke-width="2" stroke-dasharray="6 5"/>
+  <g fill="none" stroke="#337b9a" stroke-width="2.5" marker-end="url(#arrow)">
+    <path d="M215 175H251"/><path d="M215 150H287"/><path d="M215 125H323"/><path d="M215 100H358"/><path d="M215 75H394"/>
+    <path d="M215 200V25"/><path d="M215 225H285"/><path d="M530 50H590"/>
+    <path d="M78 55V195" marker-start="url(#arrow)"/>
+  </g>
+  <g fill="#17201e" font-family="Arial, sans-serif" font-size="19">
+    <text x="55" y="132">e</text><text x="205" y="20">y</text><text x="292" y="231">x</text>
+    <text x="595" y="56">U</text><text x="415" y="228">Plaque fixe</text>
+  </g>
+</svg>

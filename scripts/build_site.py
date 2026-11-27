@@ -11,6 +11,7 @@ PAGES = (
     'research.html', 'research-proton-collisions.html',
     'mecanique-fluides-hydrostatique.html',
     'mecanique-fluides-parfaits.html',
+    'mecanique-fluides-reels.html',
     'index.html', 'cv.html', 'publications.html', 'teaching.html',
     'booster-physique.html', 'mecanique-analytique.html',
     'mecanique-analytique-calcul-variationnel.html',

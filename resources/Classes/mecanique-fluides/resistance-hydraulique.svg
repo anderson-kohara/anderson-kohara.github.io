@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 190" role="img" aria-labelledby="title">
+  <title id="title">Analogie électrique d’une résistance hydraulique</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#337b9a"/></marker>
+  </defs>
+  <g fill="none" stroke="#405b55" stroke-width="3">
+    <path d="M65 105H230M410 105H575"/><rect x="230" y="82" width="180" height="46" fill="#e3f1f6"/>
+  </g>
+  <path d="M95 65H195" stroke="#337b9a" stroke-width="3" marker-end="url(#arrow)"/>
+  <g fill="#17201e" font-family="Arial, sans-serif" font-size="23" text-anchor="middle">
+    <circle cx="65" cy="105" r="5"/><circle cx="575" cy="105" r="5"/>
+    <text x="65" y="146">p₁</text><text x="575" y="146">p₂</text><text x="145" y="49">Q</text>
+    <text x="320" y="113">ℛ<tspan baseline-shift="sub" font-size="16">h</tspan></text><text x="450" y="56">Δp = p₁ − p₂</text>
+  </g>
+</svg>

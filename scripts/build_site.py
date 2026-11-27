@@ -15,6 +15,7 @@ PAGES = (
     'booster-physique.html', 'mecanique-analytique.html',
     'mecanique-analytique-calcul-variationnel.html',
     'mecanique-analytique-coordonnees-generalisees.html',
+    'mecanique-analytique-hamilton.html',
 )
 ALLOWED = {'.html', '.css', '.js', '.png', '.jpg', '.jpeg', '.svg', '.webp', '.ico', '.woff', '.woff2'}
 
@@ -25,6 +26,9 @@ class Links(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         self.links.extend(value for key, value in attrs if key in ('src', 'href') and value)
+        for key, value in attrs:
+            if key == 'srcset' and value:
+                self.links.extend(candidate.strip().split()[0] for candidate in value.split(',') if candidate.strip())
 
 pending = [ROOT / page for page in PAGES]
 files = set()

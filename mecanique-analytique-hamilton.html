@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Mécanique analytique, chapitre 4 : énergie, transformation de Legendre, équations de Hamilton, crochets de Poisson et exercices.">
+    <meta name="theme-color" content="#f5f5f0">
+    <title>Mécanique analytique — Mécanique hamiltonienne — Anderson Kohara</title>
+    <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch { document.documentElement.dataset.theme = 'light'; }</script>
+    <link rel="stylesheet" href="styles.css?v=20260926-navigation2">
+    <script src="i18n.js" defer></script><script src="script.js" defer></script>
+    <script>window.MathJax = { svg: { fontCache: 'global' } };</script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-svg.js"></script>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header page-width">
+        <a class="brand" href="index.html" aria-label="Anderson Kohara, home"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>Anderson Kohara</span></a>
+        <div class="header-actions"><span class="header-location"> Lyon</span><label class="sr-only" for="language-select">Language</label><select class="language-select" id="language-select"><option value="en">EN</option><option value="pt-BR">PT-BR</option><option value="fr">FR</option></select><button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg><span class="theme-label">Dark mode</span></button></div>
+      </header>
+      <main class="course-main page-width" id="top" lang="fr" data-no-translate>
+        <a class="back-link" href="teaching.html"><span aria-hidden="true">←</span> Retour aux supports de cours</a>
+        <section class="course-hero" aria-labelledby="course-title"><div><p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> Support de cours · En français</p><h1 id="course-title">Mécanique<br><span>analytique</span><span class="title-dot">.</span></h1><p class="course-byline">Anderson Kohara <span aria-hidden="true">·</span> Chapitre 4 — Mécanique hamiltonienne</p></div><div class="course-hero-mark" aria-hidden="true"><span>ℋ</span><span>p</span><span>q</span></div></section>
+        <section class="course-intro" aria-label="Introduction au chapitre"><h2 class="course-subheading">De la mécanique lagrangienne à la mécanique hamiltonienne</h2><p>Conservation de l’énergie, impulsions conjuguées, transformation de Legendre, équations canoniques et crochets de Poisson.</p><p class="course-session-meta"><span><strong>Prérequis :</strong> équations d’Euler–Lagrange et coordonnées généralisées</span></p></section>
+        <nav class="cv-nav course-chapter-nav" aria-label="Chapitres de mécanique analytique" lang="fr" data-no-translate><a href="mecanique-analytique.html">Chapitre 1 · Fondements newtoniens</a><a href="mecanique-analytique-calcul-variationnel.html">Chapitre 2 · Calcul variationnel</a><a href="mecanique-analytique-coordonnees-generalisees.html">Chapitre 3 · Coordonnées généralisées et équations de Lagrange</a><a href="mecanique-analytique-hamilton.html">Chapitre 4 · Mécanique hamiltonienne</a><a href="mecanique-analytique-hamilton.html" aria-current="page">Chapitre 4 · Mécanique hamiltonienne</a></nav>
+        <div class="course-layout">
+          <aside class="course-sidebar"><nav class="course-toc" aria-label="Sommaire du chapitre"><p>Dans ce chapitre</p><a href="#energie"><span>01</span>Conservation de l'énergie et homogénéité du temps</a><a href="#impulsions"><span>02</span>Impulsions généralisées et coordonnées cycliques</a><a href="#legendre"><span>03</span>Transformation de Legendre et Hamiltonien</a><a href="#hamilton"><span>04</span>Équations canoniques de Hamilton</a><a href="#poisson"><span>05</span>Crochets de Poisson et lois de conservation</a><a href="#exercices"><span>06</span>Exercices d'application</a><a class="course-toc-top" href="#top">Retour en haut ↑</a></nav></aside>
+          <article class="course-content">
+<h2 class="course-chapter" id="energie">Conservation de l'énergie et homogénéité du temps</h2>
+<p>Le lagrangien \(\mathcal L(q_k,\dot q_k;t)\) satisfait les équations d'Euler–Lagrange</p>
+<div class="course-equation" id="eq-1">\[\frac{d}{dt}\frac{\partial\mathcal L}{\partial\dot q_k}-\frac{\partial\mathcal L}{\partial q_k}=0.\]<span class="course-equation-index">(1)</span></div>
+<p>Sa dérivée totale s'écrit</p>
+<div class="course-equation" id="eq-2">\[\begin{align}\frac{d\mathcal L}{dt}&amp;=\frac{\partial\mathcal L}{\partial t}+\sum_k\left(\frac{\partial\mathcal L}{\partial q_k}\dot q_k+\frac{\partial\mathcal L}{\partial\dot q_k}\ddot q_k\right)\tag{2}\\&amp;=\frac{\partial\mathcal L}{\partial t}+\frac{d}{dt}\left(\sum_k\dot q_k\frac{\partial\mathcal L}{\partial\dot q_k}\right),\tag{3}\end{align}\]</div>
+<p>où nous avons utilisé les équations d'Euler–Lagrange et la règle de dérivation d'un produit. Ainsi,</p>
+<div class="course-equation" id="eq-4">\[\boxed{\frac{dE_{\mathcal L}}{dt}=-\frac{\partial\mathcal L}{\partial t}},\qquad E_{\mathcal L}=\sum_k\dot q_k\frac{\partial\mathcal L}{\partial\dot q_k}-\mathcal L.\]<span class="course-equation-index">(4)</span></div>
+<p>Si le lagrangien ne dépend pas explicitement du temps, \(E_{\mathcal L}\) est conservée. Il s'agit de la conséquence de l'invariance par translation temporelle, dans le cadre des hypothèses usuelles du principe variationnel.</p>
+<p>Pour un système naturel \(\mathcal L=T-U\), avec \(U=U(q)\) et \(T=\tfrac12\sum_{ij}M_{ij}(q)\dot q_i\dot q_j\), le théorème d'Euler sur les fonctions homogènes donne \(\sum_k\dot q_k\partial T/\partial\dot q_k=2T\). Dès lors,</p>
+<div class="course-equation" id="eq-5">\[\boxed{E_{\mathcal L}=T+U}.\]<span class="course-equation-index">(5)</span></div>
+<p>Cette identification n'est pas automatique pour des lagrangiens plus généraux ou des contraintes dépendant explicitement du temps.</p>
+<h2 class="course-chapter" id="impulsions">Impulsions généralisées et coordonnées cycliques</h2>
+<p>On définit les impulsions conjuguées par</p>
+<div class="course-equation" id="eq-6">\[\boxed{p_k=\frac{\partial\mathcal L}{\partial\dot q_k}},\qquad \dot p_k=\frac{\partial\mathcal L}{\partial q_k}.\]<span class="course-equation-index">(6)</span></div>
+<p>Pour une coordonnée cartésienne \(x\), avec \(T=m\dot x^2/2\), on obtient \(p_x=m\dot x\). Pour une rotation de rayon fixe \(R\), \(T=mR^2\dot\theta^2/2\) donne \(p_\theta=mR^2\dot\theta\) : l'impulsion généralisée est ici un moment cinétique.</p>
+<p>Une coordonnée \(q_j\) est dite <em>cyclique</em> si \(\partial\mathcal L/\partial q_j=0\). L'équation d'Euler–Lagrange implique alors \(\dot p_j=0\) : son impulsion conjuguée est conservée.</p>
+<h2 class="course-chapter" id="legendre">Transformation de Legendre et Hamiltonien</h2>
+<p>La transformation de Legendre remplace les vitesses \(\dot q_k\) par les impulsions \(p_k\) :</p>
+<div class="course-equation" id="eq-7">\[\boxed{\mathcal H(q,p;t)=\sum_kp_k\dot q_k-\mathcal L(q,\dot q;t)},\]<span class="course-equation-index">(7)</span></div>
+<p>où les vitesses du membre de droite sont exprimées en fonction de \((q,p,t)\). L'inversion est localement possible si la matrice hessienne des vitesses \(W_{ij}=\partial^2\mathcal L/(\partial\dot q_i\partial\dot q_j)\) est inversible. Dans le cas contraire, le traitement nécessite une théorie des contraintes.</p>
+<figure class="course-figure hamilton-figure" id="fig-legendre"><picture><source media="(max-width: 600px)" srcset="resources/Classes/mecanique-analytique/hamilton/legendre-mobile.svg" width="400" height="500"><img src="resources/Classes/mecanique-analytique/hamilton/legendre.svg" width="1000" height="240" alt="Transformation de Legendre : passage des variables (q, q̇) aux variables (q, p), et relation inverse dans le cas régulier." loading="lazy"></picture><figcaption><span class="course-figure-index">Figure 1.</span> Passage du formalisme lagrangien au formalisme hamiltonien par transformation de Legendre (cas régulier).</figcaption></figure>
+<h2 class="course-chapter" id="hamilton">Équations canoniques de Hamilton</h2>
+<p>À partir de \(\mathcal H=\sum_kp_k\dot q_k-\mathcal L\), on trouve</p>
+<div class="course-equation" id="eq-8">\[\begin{align}d\mathcal H&amp;=\sum_k(\dot q_k\,dp_k+p_k\,d\dot q_k)-\sum_k\left(\frac{\partial\mathcal L}{\partial q_k}dq_k+\frac{\partial\mathcal L}{\partial\dot q_k}d\dot q_k\right)-\frac{\partial\mathcal L}{\partial t}dt\tag{8}\\&amp;=\sum_k(\dot q_k\,dp_k-\dot p_k\,dq_k)-\frac{\partial\mathcal L}{\partial t}dt.\tag{9}\end{align}\]</div>
+<p>La comparaison avec \(d\mathcal H=\sum_k(\partial\mathcal H/\partial q_k\,dq_k+\partial\mathcal H/\partial p_k\,dp_k)+\partial\mathcal H/\partial t\,dt\) donne</p>
+<div class="course-equation" id="eq-10">\[\boxed{\dot q_k=\frac{\partial\mathcal H}{\partial p_k},\qquad\dot p_k=-\frac{\partial\mathcal H}{\partial q_k}},\qquad\frac{\partial\mathcal H}{\partial t}=-\frac{\partial\mathcal L}{\partial t}.\]<span class="course-equation-index">(10)</span></div>
+<p>Les \(n\) équations d'Euler–Lagrange du deuxième ordre sont ainsi remplacées par \(2n\) équations du premier ordre.</p>
+<h3 class="course-subheading">Exemple résolu : oscillateur harmonique</h3>
+<p>Pour \(\mathcal L=m\dot x^2/2-kx^2/2\), on obtient \(p=m\dot x\), puis</p>
+<div class="course-equation" id="eq-11">\[\mathcal H=\frac{p^2}{2m}+\frac{kx^2}{2}.\]<span class="course-equation-index">(11)</span></div>
+<p>Les équations canoniques sont \(\dot x=p/m\) et \(\dot p=-kx\), d'où \(m\ddot x+kx=0\). La conservation de \(\mathcal H\) donne les courbes d'énergie constante dans le plan \((x,p)\) :</p>
+<div class="course-equation" id="eq-12">\[\frac{p^2}{2mE}+\frac{kx^2}{2E}=1.\]<span class="course-equation-index">(12)</span></div>
+<figure class="course-figure hamilton-figure" id="fig-phase"><img src="resources/Classes/mecanique-analytique/hamilton/phase.svg" width="640" height="500" alt="Ellipse d’énergie constante dans le plan de phase (x, p), parcourue dans le sens horaire ; amplitudes A et mωA." loading="lazy"><figcaption><span class="course-figure-index">Figure 2.</span> Portrait de phase de l'oscillateur harmonique : une ellipse correspond à une énergie \(E\) fixée, avec \(\omega=\sqrt{k/m}\) et \(A=\sqrt{2E/k}\). Le mouvement suit le sens horaire dans le plan \((x,p)\).</figcaption></figure>
+<h2 class="course-chapter" id="poisson">Crochets de Poisson et lois de conservation</h2>
+<p>Pour une grandeur \(f(q,p;t)\), la règle de dérivation en chaîne et les équations de Hamilton donnent</p>
+<div class="course-equation" id="eq-13">\[\frac{df}{dt}=\frac{\partial f}{\partial t}+\sum_k\left(\frac{\partial f}{\partial q_k}\frac{\partial\mathcal H}{\partial p_k}-\frac{\partial f}{\partial p_k}\frac{\partial\mathcal H}{\partial q_k}\right).\]<span class="course-equation-index">(13)</span></div>
+<p>On définit, pour deux fonctions \(f\) et \(g\),</p>
+<div class="course-equation" id="eq-14">\[\boxed{\{f,g\}=\sum_k\left(\frac{\partial f}{\partial q_k}\frac{\partial g}{\partial p_k}-\frac{\partial f}{\partial p_k}\frac{\partial g}{\partial q_k}\right)},\qquad\boxed{\frac{df}{dt}=\frac{\partial f}{\partial t}+\{f,\mathcal H\}}.\]<span class="course-equation-index">(14)</span></div>
+<p>En particulier,</p>
+<div class="course-equation" id="eq-15">\[\{q_i,q_j\}=0,\qquad\{p_i,p_j\}=0,\qquad\{q_i,p_j\}=\delta_{ij}.\]<span class="course-equation-index">(15)</span></div>
+<p>Si \(f\) ne dépend pas explicitement du temps et \(\{f,\mathcal H\}=0\), alors \(f\) est conservée. L'antisymétrie entraîne \(\{\mathcal H,\mathcal H\}=0\), donc \(d\mathcal H/dt=\partial\mathcal H/\partial t\).</p>
+<h3 class="course-subheading">Propriétés algébriques</h3>
+<div class="course-equation" id="eq-16">\[\begin{align}\{f,g\}&amp;=-\{g,f\} &amp;&amp;\text{(antisymétrie)},\tag{16}\\\{af+bg,h\}&amp;=a\{f,h\}+b\{g,h\} &amp;&amp;\text{(linéarité)},\tag{17}\\\{fg,h\}&amp;=f\{g,h\}+g\{f,h\} &amp;&amp;\text{(Leibniz)},\tag{18}\\\{f,\{g,h\}\}+\{g,\{h,f\}\}+\{h,\{f,g\}\}&amp;=0 &amp;&amp;\text{(Jacobi)}.\tag{19}\end{align}\]</div>
+<h4 class="course-subheading">Lien avec la mécanique quantique.</h4>
+<p>La relation canonique \(\{q_i,p_j\}=\delta_{ij}\) a pour analogue quantique \([\hat q_i,\hat p_j]=i\hbar\delta_{ij}\). Plus généralement, le commutateur divisé par \(i\hbar\) reproduit le crochet de Poisson à l'ordre dominant dans la limite classique, sans constituer une règle de quantification exacte pour toutes les observables.</p>
+<h2 class="course-chapter" id="exercices">Exercices d'application</h2>
+<h3 class="course-subheading">Exercice 1 — Pendule simple</h3>
+<p>Une masse \(m\) est suspendue à un fil inextensible de longueur \(\ell\), et sa position est décrite par l'angle \(\theta\) mesuré depuis la verticale descendante. On choisit \(U(\theta)=mg\ell(1-\cos\theta)\).</p>
+<ol><li>Écrire le lagrangien \(\mathcal L(\theta,\dot\theta)\).</li><li>Déterminer \(p_\theta\) et inverser la relation.</li><li>Construire \(\mathcal H(\theta,p_\theta)\).</li><li>Retrouver \(\ddot\theta+(g/\ell)\sin\theta=0\) avec les équations de Hamilton.</li><li>Justifier la conservation de l'énergie.</li></ol>
+<h3 class="course-subheading">Exercice 2 — Potentiel central</h3>
+<p>Une particule de masse \(m\) évolue dans un plan sous l'action d'un potentiel \(U(r)\).</p>
+<ol><li>Écrire \(\mathcal L\) en coordonnées polaires \((r,\theta)\).</li><li>Calculer \(p_r\) et \(p_\theta\).</li><li>Construire \(\mathcal H(r,\theta,p_r,p_\theta)\).</li><li>Identifier une coordonnée cyclique et une quantité conservée.</li><li>Interpréter cette conservation comme une conséquence de la symétrie de rotation.</li></ol>
+<h3 class="course-subheading">Exercice 3 — Oscillateur et crochets de Poisson</h3>
+<p>Pour \(\mathcal H=p^2/(2m)+m\omega^2x^2/2\) :</p>
+<ol><li>Calculer \(\{x,\mathcal H\}\) et \(\{p,\mathcal H\}\).</li><li>Retrouver les équations de mouvement.</li><li>Calculer \(\{x^2,\mathcal H\}\) et \(\{xp,\mathcal H\}\).</li><li>Montrer que \(\mathcal H\) est conservé.</li></ol>
+<h3 class="course-subheading">Exercice 4 — Impulsion canonique dans un champ électromagnétique</h3>
+<p>Une particule de masse \(m\) et de charge \(e\) est décrite par</p>
+<div class="course-equation" id="eq-20">\[\mathcal L=\frac12m\vec v^{\,2}+e\vec A(\vec r,t)\cdot\vec v-e\phi(\vec r,t).\]<span class="course-equation-index">(20)</span></div>
+<ol><li>Déterminer \(\vec p=\partial\mathcal L/\partial\vec v\).</li><li>Comparer l'impulsion canonique à \(m\vec v\).</li><li>Montrer que \(\mathcal H=(\vec p-e\vec A)^2/(2m)+e\phi\).</li><li>Dans quelles conditions \(\mathcal H\) est-il conservé ? Discuter le rôle du choix de jauge.</li></ol>
+<h3 class="course-subheading">Exercice 5 — Propriétés du crochet de Poisson</h3>
+<p>Démontrer directement l'antisymétrie, la linéarité et la règle de Leibniz. Vérifier l'identité de Jacobi dans le cas particulier \(f=q\), \(g=p\), \(h=q^2\).</p>
+<p class="course-end"><a class="course-page-link" href="mecanique-analytique-coordonnees-generalisees.html">← Chapitre 3 : Coordonnées généralisées et équations de Lagrange</a></p>
+</article>
+        </div>
+      </main>
+      <footer class="site-footer page-width"><span>© <span id="year">2026</span> Anderson Kohara</span><span>Physics · Research · Teaching</span></footer>
+    </div>
+  </body>
+</html>

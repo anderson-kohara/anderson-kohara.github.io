@@ -1,10 +1,23 @@
-// 35 publications: 33 INSPIRE-HEP records plus two DOI records supplied by the author.
+// 36 records: 33 from INSPIRE-HEP, two additional DOI records and arXiv:2611.00268.
 // INSPIRE-HEP records for author 1273364 (Anderson Kendi Kohara).
 // Duplicate preprint 2926507 omitted at the author's request; published version 3179351 retained.
 // Source: https://inspirehep.net/authors/1273364
 // Retrieved: 2026-09-16. Bibliographic metadata only; see each record for full details.
 // Additional DOI metadata verified with Crossref on 2026-09-26.
 window.PUBLICATIONS = [
+  {
+    "id": null,
+    "title": "A microscopic stochastic field theory for nonlinear pomeron–odderon evolution based on a Doi–Peliti framework",
+    "authors": [
+      "Kohara, Anderson Kendi"
+    ],
+    "date": "2026-10-30",
+    "year": 2026,
+    "type": "preprint",
+    "journal": null,
+    "doi": null,
+    "arxiv": "2611.00268"
+  },
   {
     "id": "3179351",
     "title": "Complex logistic equation for universal energy evolution in hadronic elastic scattering",

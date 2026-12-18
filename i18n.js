@@ -32,7 +32,7 @@ const translations = {
     '02 / Research': '02 / Pesquisa',
     'Publications': 'Publicações',
     'Publication list': 'Lista de publicações',
-    '35 records': '35 registros',
+    '36 records': '36 registros',
     '03 / Teaching': '03 / Ensino',
     'Class': 'Material',
     'material': 'didático',
@@ -146,7 +146,7 @@ const translations = {
     'Title, author, journal…': 'Título, autor, periódico…',
     'Year': 'Ano',
     'All years': 'Todos os anos',
-    'Showing 35 publications': 'Exibindo 35 publicações',
+    'Showing 36 publications': 'Exibindo 36 publicações',
     'No publications match your search.': 'Nenhuma publicação corresponde à sua busca.',
     'Enable JavaScript to browse the embedded list, or view all publications on': 'Ative o JavaScript para consultar a lista incorporada ou veja todas as publicações no',
     'Teaching': 'Ensino',
@@ -192,7 +192,7 @@ const translations = {
     '02 / Research': '02 / Recherche',
     'Publications': 'Publications',
     'Publication list': 'Liste des publications',
-    '35 records': '35 références',
+    '36 records': '36 références',
     '03 / Teaching': '03 / Enseignement',
     'Class': 'Supports',
     'material': 'de cours',
@@ -305,7 +305,7 @@ const translations = {
     'Title, author, journal…': 'Titre, auteur, revue…',
     'Year': 'Année',
     'All years': 'Toutes les années',
-    'Showing 35 publications': '35 publications affichées',
+    'Showing 36 publications': '36 publications affichées',
     'No publications match your search.': 'Aucune publication ne correspond à votre recherche.',
     'Enable JavaScript to browse the embedded list, or view all publications on': 'Activez JavaScript pour parcourir la liste intégrée, ou consultez toutes les publications sur',
     'Teaching': 'Enseignement',
@@ -448,8 +448,8 @@ Object.assign(translations["pt-BR"], {
 
 
 // Publications include author-supplied DOI references outside INSPIRE.
-Object.assign(translations["fr"], {"and additional DOI references supplied by the author. Open a record for its full metadata.": "et de références DOI complémentaires fournies par l’auteur. Ouvrez une référence pour consulter ses métadonnées complètes."});
-Object.assign(translations["pt-BR"], {"and additional DOI references supplied by the author. Open a record for its full metadata.": "e referências DOI adicionais fornecidas pelo autor. Abra um registro para consultar seus metadados completos."});
+Object.assign(translations["fr"], {"and additional DOI and arXiv references supplied by the author. Open a record for its full metadata.": "et de références DOI et arXiv complémentaires fournies par l’auteur. Ouvrez une référence pour consulter ses métadonnées complètes."});
+Object.assign(translations["pt-BR"], {"and additional DOI and arXiv references supplied by the author. Open a record for its full metadata.": "e referências DOI e arXiv adicionais fornecidas pelo autor. Abra um registro para consultar seus metadados completos."});
 
 Object.assign(translations["fr"], {"04 / Research notes": "04 / Recherche", "Research &": "Recherche &", "perspectives": "perspectives", "From concepts to results": "Des concepts aux résultats", "Read the series": "Lire la série"});
 Object.assign(translations["pt-BR"], {"04 / Research notes": "04 / Pesquisa", "Research &": "Pesquisa &", "perspectives": "perspectivas", "From concepts to results": "Dos conceitos aos resultados", "Read the series": "Ler a série"});

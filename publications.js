@@ -48,7 +48,9 @@ function makePublication(publication) {
   title.className = 'publication-title';
   const recordUrl = publication.id
     ? `https://inspirehep.net/literature/${publication.id}`
-    : `https://doi.org/${publication.doi}`;
+    : publication.doi
+      ? `https://doi.org/${publication.doi}`
+      : `https://arxiv.org/abs/${publication.arxiv}`;
   title.append(makeLink(readableTitle(publication.title), recordUrl));
   const authors = document.createElement('p');
   authors.className = 'publication-authors';

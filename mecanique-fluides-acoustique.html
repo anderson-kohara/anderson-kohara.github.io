@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Mécanique des fluides — Chapitre 4 : acoustique, équation d’onde, intensité, interférences, ondes stationnaires et exercices corrigés.">
+    <meta name="theme-color" content="#f5f5f0">
+    <title>Mécanique des fluides — Acoustique — Anderson Kohara</title>
+    <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch { document.documentElement.dataset.theme = 'light'; }</script>
+    <link rel="stylesheet" href="styles.css?v=20261003-fluides2">
+    <script src="i18n.js" defer></script><script src="script.js" defer></script>
+    <script>window.MathJax = { loader: { load: ['[tex]/cancel'] }, tex: { packages: { '[+]': ['cancel'] }, macros: { oiint: '\\mathop{∯}\\nolimits' } }, svg: { fontCache: 'global' } };</script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-svg.js"></script>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header page-width">
+        <a class="brand" href="index.html" aria-label="Anderson Kohara, home"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>Anderson Kohara</span></a>
+        <div class="header-actions"><span class="header-location"> Lyon</span><label class="sr-only" for="language-select">Language</label><select class="language-select" id="language-select"><option value="en">EN</option><option value="pt-BR">PT-BR</option><option value="fr">FR</option></select><button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg><span class="theme-label">Dark mode</span></button></div>
+      </header>
+      <main class="course-main page-width" id="top" lang="fr" data-no-translate>
+        <a class="back-link" href="teaching.html"><span aria-hidden="true">←</span> Retour aux supports de cours</a>
+        <section class="course-hero" aria-labelledby="course-title"><div><p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> Support de cours · En français</p><h1 id="course-title">Mécanique<br><span>des fluides</span><span class="title-dot">.</span></h1><p class="course-byline">Anderson Kohara <span aria-hidden="true">·</span> Chapitre 4 — Acoustique</p></div><div class="course-hero-mark" aria-hidden="true"><span>ρ</span><span>p</span><span>∇</span></div></section>
+        <section class="course-intro" aria-label="Introduction au chapitre"><p>Comment la vibration d’un haut-parleur atteint-elle un microphone ? Partons des bilans de masse et de quantité de mouvement pour comprendre la propagation du son et les interférences.</p><p class="course-session-meta"><span><strong>Prérequis :</strong> chapitres 2 et 3, dérivées partielles et calcul vectoriel</span><span><strong>Contenu :</strong> 3 schémas et 5 exercices corrigés</span></p></section><nav class="cv-nav course-chapter-nav" aria-label="Chapitres de mécanique des fluides"><a href="mecanique-fluides-hydrostatique.html">Chapitre 1 · Hydrostatique</a><a href="mecanique-fluides-parfaits.html">Chapitre 2 · Fluides parfaits</a><a href="mecanique-fluides-reels.html">Chapitre 3 · Fluides réels</a><a href="mecanique-fluides-acoustique.html" aria-current="page">Chapitre 4 · Acoustique</a></nav>
+        <div class="course-layout">
+          <aside class="course-sidebar"><nav class="course-toc" aria-label="Sommaire du chapitre"><p>Dans ce chapitre</p><a href="#acoustique"><span>01</span>L’acoustique</a><a href="#approximations"><span>02</span>Les approximations acoustiques</a><a href="#linearisation"><span>03</span>Linéarisation et équation d'onde</a><a href="#ondes-progressives"><span>04</span>Solutions progressives à une dimension</a><a href="#onde-monochromatique"><span>05</span>Onde plane progressive monochromatique</a><a href="#intensite"><span>06</span>Intensité acoustique</a><a href="#interferences"><span>07</span>Interférences</a><a href="#exercices"><span>08</span>Exercices</a><a href="#corriges"><span>09</span>Corrigés</a><a class="course-toc-top" href="#top">Retour en haut ↑</a></nav></aside>
+<article class="course-content">
+<h2 class="course-chapter" id="acoustique">L’acoustique</h2>
+<p>Dans les chapitres précédents, nous avons étudié les fluides newtoniens au repos, puis en mouvement, avec et sans viscosité. L'équation de Navier–Stokes décrit leur dynamique dans le cadre étudié. L'équation de continuité exprime la conservation de la masse au cours de l'écoulement. Nous utiliserons ces deux bilans pour décrire la propagation du son.</p>
+<p>Dans ce chapitre, nous allons modéliser une onde acoustique à partir des équations de la mécanique des fluides. Nous établirons d'abord l'équation de d'Alembert pour les perturbations d'un fluide compressible.</p>
+<p>Une onde sonore nécessite un milieu matériel et une source qui perturbe ce milieu. Dans le vide, le son ne se propage pas. Dans l'air, par exemple, la membrane d'un haut-parleur comprime et dilate les couches voisines. Ces couches mettent à leur tour les suivantes en mouvement. Ainsi, la perturbation se propage tandis que les particules du fluide oscillent autour de leur position d'équilibre au premier ordre.</p>
+<h2 class="course-chapter" id="approximations">Les approximations acoustiques</h2>
+<p>Lorsqu’une couche d’air se comprime, sa masse volumique et sa pression augmentent. Pour suivre à la fois cette compression et le mouvement de la couche, introduisons les trois champs physiques dont nous aurons besoin.</p>
+<div class="course-equation" id="equation-1">\[\begin{aligned}
+p_{\mathrm{tot}}(\vec r,t)&=p_0+p_1(\vec r,t),\\
+\rho_{\mathrm{tot}}(\vec r,t)&=\rho_0+\rho_1(\vec r,t),\\
+\vec v_{\mathrm{tot}}(\vec r,t)&=\vec v_0+\vec v_1(\vec r,t).
+\end{aligned}\]<span class="course-equation-index">(1)</span></div>
+<p>Chaque champ total est la somme d'un champ de base, noté avec l'indice \(0\), et d'une petite perturbation, notée avec l'indice \(1\). La vitesse \(\vec v_0\) représente la vitesse moyenne du fluide, par exemple celle du vent. Dans ce chapitre, nous supposons le fluide initialement au repos, avec \(\vec v_0=\vec 0\), \(p_0\) et \(\rho_0\) uniformes. Nous négligeons la viscosité, la conduction thermique et les effets de la pesanteur à l'échelle de propagation étudiée.</p>
+<p>Comparons les perturbations aux grandeurs caractéristiques du milieu.</p>
+<div class="course-equation" id="equation-2">\[
+ |p_1|\ll p_0,\qquad |\rho_1|\ll\rho_0,\qquad
+ \lVert\vec v_1\rVert\ll c_s,
+\]<span class="course-equation-index">(2)</span></div>
+<p>Notez que nous prenons les valeurs absolues de \(p_1\) et de \(\rho_1\), car ces variations peuvent être positives ou négatives. Pour la vitesse, nous comparons la norme de \(\vec v_1\) à la célérité du son \(c_s\). La première décrit le mouvement des particules du fluide, tandis que la seconde décrit la propagation de la perturbation.</p>
+<h2 class="course-chapter" id="linearisation">Linéarisation et équation d'onde</h2>
+<h3>Équation d'Euler</h3>
+<p>Au chapitre précédent, la viscosité expliquait les pertes de charge. Ici, en négligeant les forces visqueuses et la pesanteur, nous retrouvons l’équation d’Euler. En introduisant les champs totaux et en utilisant les hypothèses précédentes, nous obtenons</p>
+<div class="course-equation" id="equation-3">\[
+ (\rho_0+\rho_1)\left[
+ \frac{\partial\vec v_1}{\partial t}
+ +(\vec v_1\cdot\vec\nabla)\vec v_1
+ \right]=-\vec\nabla p_1.
+\]<span class="course-equation-index">(3)</span></div>
+<p>Observez que l'accélération convective \((\vec v_1\cdot\vec\nabla)\vec v_1\) est du deuxième ordre. Il en va de même pour \(\rho_1\,\partial\vec v_1/\partial t\) : à échelles spatiale et temporelle fixées, la dérivée d'une perturbation reste du premier ordre en amplitude. En ne gardant que les termes du premier ordre, nous obtenons</p>
+<div class="course-equation" id="equation-4">\[
+ \boxed{\rho_0\frac{\partial\vec v_1}{\partial t}=-\vec\nabla p_1.}
+ \]<span class="course-equation-index">(4)</span></div>
+<h3>Équation de continuité</h3>
+<p>Faisons la même démarche pour l'équation de continuité.</p>
+<div class="course-equation" id="equation-5">\[
+ \frac{\partial\rho_1}{\partial t}
+ +\vec\nabla\cdot\big[(\rho_0+\rho_1)\vec v_1\big]=0.
+\]<span class="course-equation-index">(5)</span></div>
+<p>En écartant le produit \(\rho_1\vec v_1\), du deuxième ordre, on obtient</p>
+<div class="course-equation" id="equation-6">\[
+ \boxed{\frac{\partial\rho_1}{\partial t}
+ +\rho_0\vec\nabla\cdot\vec v_1=0.}
+ \]<span class="course-equation-index">(6)</span></div>
+<h3>Relation entre pression et masse volumique</h3>
+<p>Nous avons deux équations pour trois champs inconnus, \(p_1\), \(\rho_1\) et \(\vec v_1\). Pour fermer le système, nous supposons que les compressions et les détentes sont isentropiques. En notant \(s\) l'entropie massique, on développe \(p(\rho,s)\) au voisinage de l'état de référence à \(s=s_0\) :</p>
+<div class="course-equation" id="equation-7">\[
+ p(\rho,s_0)=p_0+
+ \left.\left(\frac{\partial p}{\partial\rho}\right)_s\right|_0
+ (\rho-\rho_0)+O\big((\rho-\rho_0)^2\big).
+\]<span class="course-equation-index">(7)</span></div>
+<p>On obtient donc</p>
+<div class="course-equation" id="equation-8">\[
+ p_1=c_s^2\rho_1,\qquad
+ c_s^2=\left.\left(\frac{\partial p}{\partial\rho}\right)_s\right|_0
+       =\frac{1}{\rho_0\chi_S}.
+ \]<span class="course-equation-index">(8)</span></div>
+<p>La compressibilité isentropique \(\chi_S=-V_0^{-1}(\partial V/\partial p)_{S,0}\) se définit pour une masse de fluide fixée. Comme \(\rho=m/V\), elle vérifie \(\chi_S=\rho_0^{-1}(\partial\rho/\partial p)_{s,0}\). Pour un gaz parfait de rapport \(\gamma\) constant, \(p/\rho^\gamma\) reste constant le long d'une isentrope. En dérivant cette relation, on trouve \(c_s^2=\gamma p_0/\rho_0\).</p>
+<h3>Équation de d'Alembert</h3>
+<p>Dérivons l'équation de continuité <a href="#equation-6">(6)</a> par rapport au temps. Nous utilisons ensuite l'équation d'Euler linéarisée <a href="#equation-4">(4)</a> et le fait que la divergence du gradient est le laplacien. Nous obtenons</p>
+<div class="course-equation" id="equation-9">\[
+ \frac{\partial^2\rho_1}{\partial t^2}
+ +\rho_0\vec\nabla\cdot\frac{\partial\vec v_1}{\partial t}
+ =\frac{\partial^2\rho_1}{\partial t^2}-\Delta p_1=0.
+\]<span class="course-equation-index">(9)</span></div>
+<p>Cette équation contient encore deux champs, la masse volumique et la pression. En remplaçant \(\rho_1\) à l'aide de <a href="#equation-8">(8)</a>, nous obtenons l'équation de d'Alembert pour la pression acoustique.</p>
+<div class="course-equation" id="equation-10">\[
+ \boxed{\frac{1}{c_s^2}\frac{\partial^2p_1}{\partial t^2}-\Delta p_1=0.}
+ \]<span class="course-equation-index">(10)</span></div>
+<p>La perturbation de masse volumique obéit à la même équation puisque \(p_1=c_s^2\rho_1\) avec \(c_s\) constant. Pour une onde plane longitudinale \(\vec v_1=v_1(x,t)\vec e_x\), les équations linéarisées donnent aussi \(\partial_t^2v_1=c_s^2\partial_x^2v_1\).</p>
+<h2 class="course-chapter" id="ondes-progressives">Solutions progressives à une dimension</h2>
+<p>Comment reconnaître le sens de propagation d’une impulsion à partir de son expression ? Plaçons-nous à une dimension, avec un champ qui dépend de \(x\) et de \(t\). Posons \(\eta=x-c_st\) et \(\xi=x+c_st\). La règle de la chaîne transforme les dérivées de la manière suivante.</p>
+<div class="course-equation" id="equation-11">\[
+ \frac{\partial}{\partial t}
+ =c_s\left(-\frac{\partial}{\partial\eta}
+                +\frac{\partial}{\partial\xi}\right),
+ \qquad
+ \frac{\partial}{\partial x}
+ =\frac{\partial}{\partial\eta}+\frac{\partial}{\partial\xi}.
+\]<span class="course-equation-index">(11)</span></div>
+<p>En appliquant ces opérateurs deux fois, \(c_s^{-2}\partial_t^2-\partial_x^2=-4\partial_\eta\partial_\xi\). L'équation d'onde devient \(\partial_\eta\partial_\xi p_1=0\). Ainsi \(\partial_\xi p_1\) dépend seulement de \(\xi\). Une intégration en \(\xi\) donne la solution générale sur la droite :</p>
+<div class="course-equation" id="equation-12">\[
+ p_1(x,t)=f(x-c_s t)+g(x+c_s t),
+\]<span class="course-equation-index">(12)</span></div>
+<p>avec \(f\) et \(g\) deux fois dérivables pour une solution classique. Une valeur fixée de \(x-c_s t\) se déplace vers les \(x\) croissants. Le profil \(f\) se translate donc vers \(+x\) à la célérité \(c_s\), et le profil \(g\) vers \(-x\).</p>
+<h2 class="course-chapter" id="onde-monochromatique">Onde plane progressive monochromatique</h2>
+<p>Une onde est plane lorsque ses surfaces de phase constante sont des plans. Pour décrire une onde monochromatique qui se propage suivant \(+x\), prenons</p>
+<div class="course-equation" id="equation-13">\[
+ p_1(x,t)=P\cos(kx-\omega t+\phi),\qquad k>0,\quad\omega>0 .
+\]<span class="course-equation-index">(13)</span></div>
+<p>Ici \(P\) est l'amplitude crête de pression et \(\phi\) la phase initiale. La période temporelle est \(T=2\pi/\omega\), la fréquence \(\nu=1/T\) et la période spatiale \(\lambda=2\pi/k\). Par exemple, deux maxima voisins observés au même instant sont séparés par \(\lambda\).</p>
+<figure class="course-figure" id="figure-1"><img src="resources/Classes/mecanique-fluides/onde-progressive.svg" alt="Deux maxima de pression sont distants d’une longueur d’onde λ." width="640" height="230" loading="lazy"><figcaption><span class="course-figure-index">Figure 1.</span> Profil de pression à un instant donné. La flèche indique le sens de propagation.</figcaption></figure>
+<h3>Relation de dispersion</h3>
+<p>Remplaçons maintenant \(p_1\) par le cosinus dans <a href="#equation-10">(10)</a>. Les dérivées secondes en temps et en espace introduisent respectivement les facteurs \(-\omega^2\) et \(-k^2\). Pour une onde d'amplitude non nulle,</p>
+<div class="course-equation" id="equation-14">\[
+ \boxed{\omega^2=c_s^2k^2.}
+\]<span class="course-equation-index">(14)</span></div>
+<p>Avec \(\omega>0\) et \(k>0\), la branche étudiée donne \(\omega=c_s k\) et \(\lambda=c_s/\nu\). La vitesse de phase \(\omega/k\) et la vitesse de groupe \(\mathrm{d}\omega/\mathrm{d} k\) valent toutes deux \(c_s\). Le modèle est <em>non dispersif</em> : ses composantes fréquentielles se propagent à la même vitesse, d'où la translation sans déformation du profil \(f\).</p>
+<h3>Pression et vitesse particulaire</h3>
+<p>En utilisant l'équation d'Euler linéarisée et une vitesse particulaire de moyenne nulle, on obtient pour cette onde</p>
+<div class="course-equation" id="equation-15">\[
+ v_1=\frac{p_1}{Z},\qquad Z=\rho_0c_s.
+\]<span class="course-equation-index">(15)</span></div>
+<p>En effet, pour une pression qui dépend de \(x-c_st\), \(\partial_t p_1=-c_s\partial_xp_1\). L'équation \(\rho_0\partial_tv_1=-\partial_xp_1\) donne alors \(\partial_t(v_1-p_1/Z)=0\). Pour une onde vers \(-x\), on obtient \(v_1=-p_1/Z\) avec le même axe \(x\). L'impédance acoustique caractéristique \(Z\) s'exprime en \(\mathrm{Pa\,s\,m^{-1}}\).</p>
+<h2 class="course-chapter" id="intensite">Intensité acoustique</h2>
+<p>Que mesure un microphone ? Sa membrane réagit aux variations de pression. Pour en déduire l’énergie qui traverse une surface, il faut aussi connaître la vitesse du fluide.</p>
+<p>Le flux instantané d'énergie acoustique par unité de surface est \(\vec I(t)=p_1(t)\vec v_1(t)\), en \(\mathrm{W\,m^{-2}}\). Pour une onde plane progressive sinusoïdale, sa valeur moyenne sur une période dans le sens de propagation est</p>
+<div class="course-equation" id="equation-16">\[
+ \langle I\rangle=\frac{\langle p_1^2\rangle}{Z}
+ =\frac{P^2}{2\rho_0c_s}=\frac{p_{\mathrm{eff}}^2}{\rho_0c_s},
+ \qquad p_{\mathrm{eff}}=\frac{P}{\sqrt{2}}.
+\]<span class="course-equation-index">(16)</span></div>
+<p>Le niveau de pression acoustique dans l'air s'exprime en décibels :</p>
+<div class="course-equation" id="equation-17">\[
+ L_p=20\log_{10}\!\left(\frac{p_{\mathrm{eff}}}{p_{\mathrm{ref}}}\right),
+ \qquad p_{\mathrm{ref}}=20\,\mu\mathrm{Pa}.
+\]<span class="course-equation-index">(17)</span></div>
+<p>Doubler l'amplitude de pression d'une onde progressive dans le même milieu multiplie son intensité par quatre et augmente son niveau de pression d'environ \(6\,\mathrm{dB}\).</p>
+<h2 class="course-chapter" id="interferences">Interférences</h2>
+<p>Que se passe-t-il si deux haut-parleurs fonctionnent ensemble ? Grâce à la linéarité des équations, nous pouvons superposer des solutions des équations linéarisées. Considérons deux contributions monochromatiques de même fréquence dont le déphasage \(\delta\) reste constant au point d'observation. Pour deux amplitudes égales \(P\) et une phase \(\theta\) au point considéré,</p>
+<div class="course-equation" id="equation-18">\[
+ P\cos\theta+P\cos(\theta+\delta)
+ =2P\cos(\delta/2)\cos(\theta+\delta/2).
+\]<span class="course-equation-index">(18)</span></div>
+<p>L'amplitude résultante est \(2P|\cos(\delta/2)|\). Elle est maximale pour \(\delta=2m\pi\) et nulle pour \(\delta=(2m+1)\pi\), avec \(m\) entier. Pour des amplitudes \(P_a\) et \(P_b\) différentes, une opposition de phase donne l'amplitude résiduelle \(|P_a-P_b|\).</p>
+<figure class="course-figure" id="figure-2"><img src="resources/Classes/mecanique-fluides/interferences.svg" alt="La somme des pressions atteint deux fois l’amplitude individuelle en phase et reste nulle en opposition de phase." width="640" height="350" loading="lazy"><figcaption><span class="course-figure-index">Figure 2.</span> Pressions au même point au cours du temps. Le trait bleu et les tirets orange représentent les deux contributions. En phase, leurs courbes coïncident. Le trait noir donne leur somme.</figcaption></figure>
+<p>Pour deux sources cohérentes émettant en phase, les trajets de longueurs \(d_a\) et \(d_b\) produisent un déphasage \(\delta=k(d_b-d_a)\), avec la convention \(kx-\omega t\). On a donc un maximum de l'amplitude de pression à amplitudes locales égales si \(d_b-d_a=m\lambda\), et une annulation si \(d_b-d_a=(m+\tfrac12)\lambda\). Dans une géométrie à deux sources, les directions des vitesses particulaires peuvent différer. Le flux d'énergie se calcule alors avec les champs totaux, \(\langle(p_a+p_b)(\vec v_a+\vec v_b)\rangle\).</p>
+<h3>Deux ondes opposées et onde stationnaire</h3>
+<p>Imaginons maintenant qu’une onde revienne vers sa source après réflexion. Deux ondes de même amplitude qui se propagent en sens opposés donnent, avec un choix convenable des origines,</p>
+<div class="course-equation" id="equation-19">\[
+ p_1=P\cos(kx-\omega t)+P\cos(kx+\omega t)
+      =2P\cos(kx)\cos(\omega t).
+\]<span class="course-equation-index">(19)</span></div>
+<p>Les nœuds de pression se trouvent en \(x=(2m+1)\lambda/4\). Les ventres se trouvent en \(x=m\lambda/2\). La relation pression–vitesse a des signes opposés pour les deux ondes, d'où \(v_1=(2P/Z)\sin(kx)\sin(\omega t)\). La vitesse et la pression sont en quadrature temporelle aux points où leurs amplitudes sont non nulles, et \(\langle p_1v_1\rangle=0\).</p>
+<figure class="course-figure" id="figure-3"><img src="resources/Classes/mecanique-fluides/onde-stationnaire.svg" alt="Quatre nœuds fixes séparent les ventres de pression sur deux longueurs d’onde." width="640" height="238" loading="lazy"><figcaption><span class="course-figure-index">Figure 3.</span> Profils de pression séparés d’une demi-période. Les points noirs marquent les positions où la pression acoustique reste nulle à tout instant.</figcaption></figure>
+<h2 class="course-chapter" id="exercices">Exercices</h2>
+<details class="course-disclosure" id="exercices-1"><summary>1. De la continuité à la célérité</summary><div><p>Pour l'air, prendre \(p_0=1{,}01\times10^5\,\mathrm{Pa}\), \(\rho_0=1{,}20\,\mathrm{kg\,m^{-3}}\) et \(\gamma=1{,}40\).</p><ol><li>Développer le flux massique et identifier le terme d'ordre deux.</li><li>Déduire \(c_s\) de la loi isentropique \(p/\rho^\gamma=\mathrm{constante}\). Calculer aussi la perturbation de masse volumique pour \(p_1=1{,}0\,\mathrm{Pa}\).</li></ol></div></details>
+<details class="course-disclosure" id="exercices-2"><summary>2. Lire une onde à partir de sa phase</summary><div><p>On mesure \(p_1(x,t)=0{,}60\cos(10\pi x+3400\pi t)\), avec \(x\) en mètres, \(t\) en secondes et \(p_1\) en pascals. Prendre \(\rho_0=1{,}20\,\mathrm{kg\,m^{-3}}\).</p><ol><li>Trouver le sens de propagation, \(\nu\), \(\lambda\) et \(c_s\).</li><li>Donner l'amplitude et le signe relatif de la vitesse particulaire.</li></ol></div></details>
+<details class="course-disclosure" id="exercices-3"><summary>3. Déphasage par différence de trajet</summary><div><p>Deux sources cohérentes en phase émettent à \(850\,\mathrm{Hz}\). La célérité vaut \(340\,\mathrm{m\,s^{-1}}\) et chaque contribution a la même amplitude \(P\) au point étudié.</p><ol><li>Calculer \(\lambda\), puis l'amplitude résultante pour une différence de trajet de \(0{,}20\,\mathrm m\) et pour \(0{,}10\,\mathrm m\).</li><li>Pour la première différence de trajet, que devient l'amplitude si la deuxième contribution vaut \(0{,}80P\) ?</li></ol></div></details>
+<details class="course-disclosure" id="exercices-4"><summary>4. Nœuds de pression</summary><div><p>Deux ondes de même amplitude se propagent en sens opposés et leur somme vaut \(2P\cos(kx)\cos(\omega t)\), avec \(\lambda=0{,}80\,\mathrm m\).</p><ol><li>Donner les deux premiers nœuds pour \(x>0\) et leur espacement.</li><li>Retrouver \(v_1(x,t)\) et calculer la moyenne temporelle de \(p_1v_1\).</li></ol></div></details>
+<details class="course-disclosure" id="exercices-5"><summary>5. Mesure par microphone</summary><div><p>Une onde plane progressive sinusoïdale dans l'air a une pression efficace de \(0{,}20\,\mathrm{Pa}\). On prend \(\rho_0=1{,}20\,\mathrm{kg\,m^{-3}}\) et \(c_s=340\,\mathrm{m\,s^{-1}}\). Calculer son amplitude, son intensité moyenne et son niveau de pression acoustique. Donner la variation de niveau si l'amplitude est divisée par deux.</p></div></details>
+<h2 class="course-chapter" id="corriges">Corrigés</h2>
+<details class="course-disclosure" id="corriges-1"><summary>1. De la continuité à la célérité</summary><div><p>En multipliant les champs totaux, on voit que le produit de deux perturbations est du deuxième ordre. Pour calculer la célérité, écrivons \(p=K\rho^\gamma\) à entropie fixée. La dérivée en \(\rho_0\) vaut \(\gamma K\rho_0^{\gamma-1}=\gamma p_0/\rho_0\). C’est le carré de la célérité.</p><p>\(\rho_{\rm tot}\vec v_{\rm tot}=\rho_0\vec v_1+\rho_1\vec v_1\). Le second terme est d'ordre deux. On obtient \(c_s=\sqrt{\gamma p_0/\rho_0}\simeq343\,\mathrm{m\,s^{-1}}\) et \(\rho_1=p_1/c_s^2\simeq8{,}49\times10^{-6}\,\mathrm{kg\,m^{-3}}\).</p></div></details>
+<details class="course-disclosure" id="corriges-2"><summary>2. Lire une onde à partir de sa phase</summary><div><p>Suivons une crête. Sa phase reste constante, donc \(10\pi x+3400\pi t=\mathrm{constante}\), soit \(x=x_0-340t\) en unités SI. On lit ensuite \(\nu=\omega/(2\pi)\) et \(\lambda=2\pi/k\). Pour la vitesse, on divise l’amplitude de pression par \(Z=1{,}20\times340=408\,\mathrm{Pa\,s\,m^{-1}}\).</p><p>La phase constante se déplace vers \(-x\). \(\nu=1700\,\mathrm{Hz}\), \(\lambda=0{,}20\,\mathrm m\) et \(c_s=340\,\mathrm{m\,s^{-1}}\). La vitesse selon \(x\) vérifie \(v_1=-p_1/Z\) et son amplitude vaut \(1{,}47\times10^{-3}\,\mathrm{m\,s^{-1}}\).</p></div></details>
+<details class="course-disclosure" id="corriges-3"><summary>3. Déphasage par différence de trajet</summary><div><p>Calculons d’abord \(\lambda=c_s/\nu\). Une différence de trajet \(\Delta d\) représente une fraction \(\Delta d/\lambda\) de cycle. Le déphasage vaut donc \(2\pi\Delta d/\lambda\). Pour deux amplitudes égales, il suffit de le reporter dans \(2P|\cos(\delta/2)|\).</p><p>\(\lambda=0{,}40\,\mathrm m\). Pour \(0{,}20\,\mathrm m\), \(\delta=\pi\) et l'amplitude est nulle. Pour \(0{,}10\,\mathrm m\), \(\delta=\pi/2\) et l'amplitude vaut \(\sqrt{2}P\). Avec les amplitudes \(P\) et \(0{,}80P\) en opposition de phase, il reste \(0{,}20P\).</p></div></details>
+<details class="course-disclosure" id="corriges-4"><summary>4. Nœuds de pression</summary><div><p>Un nœud reste immobile sur le profil de pression. Il faut donc que \(\cos(kx)=0\), soit \(x=\lambda/4+m\lambda/2\). Pour la vitesse, on soustrait les deux cosinus avant de multiplier par \(P/Z\), car les ondes se propagent en sens opposés.</p><p>Les deux premiers nœuds sont en \(0{,}20\,\mathrm m\) et \(0{,}60\,\mathrm m\), espacés de \(0{,}40\,\mathrm m\). On a \(v_1=(2P/Z)\sin(kx)\sin(\omega t)\) et \(\langle p_1v_1\rangle=0\), puisque la moyenne de \(\sin(\omega t)\cos(\omega t)\) sur une période est nulle.</p></div></details>
+<details class="course-disclosure" id="corriges-5"><summary>5. Mesure par microphone</summary><div><p>Le microphone fournit déjà la pression efficace. On peut donc calculer directement le niveau avec \(p_{\mathrm{eff}}/p_{\mathrm{ref}}=10^4\). Pour l’intensité, on divise le carré de cette pression par \(Z=408\,\mathrm{Pa\,s\,m^{-1}}\). Si la pression est divisée par deux, la variation vaut \(20\log_{10}(1/2)\).</p><p>\(P=\sqrt2\,p_{\mathrm{eff}}\simeq0{,}283\,\mathrm{Pa}\), \(\langle I\rangle=p_{\mathrm{eff}}^2/Z\simeq 9{,}80\times10^{-5}\,\mathrm{W\,m^{-2}}\) et \(L_p=80\,\mathrm{dB}\). Diviser l'amplitude par deux réduit le niveau d'environ \(6{,}02\,\mathrm{dB}\).</p></div></details>
+<p class="course-end"><a class="course-page-link" href="mecanique-fluides-reels.html">← Chapitre 3 · Fluides réels</a> <a class="course-page-link" href="teaching.html">Tous les cours</a></p>
+</article>
+        </div>
+      </main>
+      <footer class="site-footer page-width"><span>© <span id="year">2026</span> Anderson Kohara</span><span>Physics · Research · Teaching</span></footer>
+    </div>
+  </body>
+</html>

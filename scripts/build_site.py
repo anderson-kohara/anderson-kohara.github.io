@@ -12,6 +12,7 @@ PAGES = (
     'mecanique-fluides-hydrostatique.html',
     'mecanique-fluides-parfaits.html',
     'mecanique-fluides-reels.html',
+    'mecanique-fluides-acoustique.html',
     'index.html', 'cv.html', 'publications.html', 'teaching.html',
     'booster-physique.html', 'mecanique-analytique.html',
     'mecanique-analytique-calcul-variationnel.html',
